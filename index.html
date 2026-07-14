@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chroma Deck — Color Palette Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <p class="brand-eyebrow">Swatch Deck 01</p>
+      <h1>Chroma Deck</h1>
+      <p class="sub">Fan out a five-color palette, lock the ones worth keeping, and pull the rest again.</p>
+    </div>
+    <div class="controls-row">
+      <div class="segmented" id="formatSwitch">
+        <button data-format="hex" class="active">HEX</button>
+        <button data-format="rgb">RGB</button>
+        <button data-format="hsl">HSL</button>
+      </div>
+      <button class="btn-primary" id="generateBtn">⟳ Generate palette</button>
+    </div>
+  </header>
+
+  <div class="deck" id="deck"></div>
+  <p class="empty-note" style="margin-top:2px;">Click a swatch to copy its value · click the circle to lock it · use the picker to fine-tune a color.</p>
+
+  <div class="panels">
+
+    <!-- Saved palettes -->
+    <section class="panel">
+      <h2>Saved palettes</h2>
+      <p class="desc">Favorites are stored to your account and stick around next time.</p>
+      <div class="save-row">
+        <input type="text" id="paletteName" placeholder="Name this palette…" maxlength="40" />
+        <button class="btn-primary" id="savePaletteBtn">Save</button>
+      </div>
+      <div class="saved-list" id="savedList">
+        <p class="empty-note">No saved palettes yet — generate one and hit Save.</p>
+      </div>
+    </section>
+
+    <!-- Contrast checker -->
+    <section class="panel">
+      <h2>Contrast checker</h2>
+      <p class="desc">WCAG 2.1 contrast ratio between two colors.</p>
+      <div class="contrast-inputs">
+        <div class="ci-field">
+          <label>FOREGROUND</label>
+          <div class="swatch-mini-row">
+            <input type="color" id="ciFg" value="#f4f3ee" />
+            <input type="text" id="ciFgText" value="#f4f3ee" />
+          </div>
+        </div>
+        <div class="ci-field">
+          <label>BACKGROUND</label>
+          <div class="swatch-mini-row">
+            <input type="color" id="ciBg" value="#18191c" />
+            <input type="text" id="ciBgText" value="#18191c" />
+          </div>
+        </div>
+      </div>
+      <div class="contrast-result">
+        <div class="contrast-ratio" id="ciRatio">—</div>
+        <div style="font-size:11px; color:var(--text-muted); font-family:'JetBrains Mono', monospace;">CONTRAST RATIO</div>
+        <div class="contrast-preview" id="ciPreview">Sample text on background</div>
+        <div class="wcag-grid">
+          <div class="wcag-badge"><span>AA · normal</span><span class="tag" id="wcagAAnormal">—</span></div>
+          <div class="wcag-badge"><span>AA · large</span><span class="tag" id="wcagAAlarge">—</span></div>
+          <div class="wcag-badge"><span>AAA · normal</span><span class="tag" id="wcagAAAnormal">—</span></div>
+          <div class="wcag-badge"><span>AAA · large</span><span class="tag" id="wcagAAAlarge">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export -->
+    <section class="panel">
+      <h2>Export palette</h2>
+      <p class="desc">Grab the current deck as CSS variables or JSON.</p>
+      <div class="export-tabs">
+        <button data-tab="css" class="active">CSS variables</button>
+        <button data-tab="json">JSON</button>
+      </div>
+      <pre class="export-block" id="exportBlock"></pre>
+      <div class="export-actions">
+        <button class="btn-primary" id="copyExportBtn">Copy</button>
+        <button id="downloadExportBtn">Download file</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
